@@ -6,7 +6,7 @@ This repository contains sample outputs and previews of websites created using o
 <img width="1920" height="1200" alt="Screenshot (14)" src="https://github.com/user-attachments/assets/5fecc291-6d6e-4001-9408-965682058aef" />
 
 
-**AI WEBSITE DEVELOPER** is an AI-powered coding assistant built with [LangGraph](https://github.com/langchain-ai/langgraph).  
+**AI WEBSITE GENERATOR** is an AI-powered coding assistant built with [LangGraph](https://github.com/langchain-ai/langgraph).  
 It works like a multi-agent development team that can take a natural language request and transform it into a complete, working project — file by file — using real developer workflows.
 
 ---
@@ -42,4 +42,5 @@ Now that we are done with all the set-up & installation steps we can start the a
 - Create a to-do list application using html, css, and javascript.
 - Create a simple calculator web application.
 - Create a simple blog API in FastAPI with a SQLite database.
+
 
