@@ -1,0 +1,195 @@
+/*
+ * Calculator styling – responsive, accessible, and theme‑able.
+ * All visual values are defined as CSS custom properties (variables) on the :root
+ * selector so they can be tweaked easily or overridden by a dark‑mode theme.
+ */
+
+:root {
+  /* Color palette */
+  --color-bg: #f5f5f5;               /* Page background */
+  --color-calculator-bg: #ffffff;   /* Calculator container */
+  --color-display-bg: #eaeaea;      /* Display background */
+  --color-display-border: #cccccc;
+  --color-text: #333333;
+  --color-btn-bg: #fafafa;          /* Default button background */
+  --color-btn-text: #222222;
+  --color-operator-bg: #ff9500;     /* Operator buttons */
+  --color-operator-text: #ffffff;
+  --color-clear-bg: #d9534f;        /* Clear button */
+  --color-clear-text: #ffffff;
+  --color-equals-bg: #34c759;       /* Equals button */
+  --color-equals-text: #ffffff;
+  --color-focus: #0066ff;           /* Focus outline */
+
+  /* Typography */
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-size-display: 2rem;
+  --font-size-btn: 1.5rem;
+
+  /* Spacing */
+  --spacing: 0.5rem;
+  --gap: 0.75rem;
+
+  /* Sizing */
+  --button-min-height: 60px;
+  --display-height: 80px;           /* Fixed height for the display */
+}
+
+/* Global resets and base styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--color-bg);
+  font-family: var(--font-family);
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+/* Calculator container */
+.calculator {
+  background: var(--color-calculator-bg);
+  max-width: 420px;
+  width: 100%;
+  padding: var(--spacing);
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  margin: auto; /* center when body flex isn’t used */
+}
+
+/* Display */
+.display {
+  width: 100%;
+  height: var(--display-height);
+  font-size: var(--font-size-display);
+  text-align: right;
+  padding: var(--spacing);
+  border: 2px solid var(--color-display-border);
+  border-radius: 0.5rem;
+  background: var(--color-display-bg);
+  margin-bottom: var(--gap);
+  color: var(--color-text);
+  overflow: hidden;   /* hide overflowed content */
+  white-space: nowrap;/* keep on a single line */
+}
+
+/* Buttons grid – CSS Grid layout */
+.buttons-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  /* The grid will automatically create rows based on the number of items */
+  gap: var(--gap);
+}
+
+/* Base button styles */
+.btn {
+  min-height: var(--button-min-height);
+  font-size: var(--font-size-btn);
+  font-weight: 500;
+  background: var(--color-btn-bg);
+  color: var(--color-btn-text);
+  border: none;
+  border-radius: 0.4rem;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn:hover {
+  background: #e0e0e0;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* Specific button types */
+.btn-operator {
+  background: var(--color-operator-bg);
+  color: var(--color-operator-text);
+}
+
+.btn-operator:hover {
+  background: #e68a00;
+}
+
+.btn-clear {
+  background: var(--color-clear-bg);
+  color: var(--color-clear-text);
+}
+
+.btn-clear:hover {
+  background: #c9302c;
+}
+
+.btn-equals {
+  background: var(--color-equals-bg);
+  color: var(--color-equals-text);
+  grid-column: span 2; /* Make the equals button double‑width */
+}
+
+.btn-equals:hover {
+  background: #28a745;
+}
+
+/* Ensure the equals button occupies the last two cells of the final row */
+.buttons-grid > .btn-equals {
+  align-self: stretch;
+}
+
+/* Accessibility – focus-visible */
+.btn:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* History section */
+.history {
+  font-size: 0.85rem;
+  max-height: 120px;
+  overflow-y: auto;
+  margin-top: var(--spacing);
+  padding: var(--spacing);
+  background: var(--color-display-bg);
+  border-radius: 0.4rem;
+  border: 1px solid var(--color-display-border);
+  display: none; /* hidden by default – shown via script when items exist */
+}
+
+.history:not(:empty) {
+  display: block;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  :root {
+    --font-size-display: 1.5rem;
+    --font-size-btn: 1.2rem;
+    --button-min-height: 48px;
+    --gap: 0.5rem;
+    --display-height: 60px;
+  }
+}
+
+/* Switch to two‑column layout on very small screens */
+@media (max-width: 400px) {
+  .buttons-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  /* Ensure the equals button still spans two columns (now full width) */
+  .btn-equals {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Mobile portrait – ensure touch targets are at least 44px */
+@media (orientation: portrait) and (max-width: 800px) {
+  :root {
+    --button-min-height: 44px;
+  }
+}
